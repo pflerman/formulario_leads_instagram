@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizá tu espacio - Consultanos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #718096;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .required {
+            color: #f56565;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+        
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .success-icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .success-message h2 {
+            color: #2d3748;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .success-message p {
+            color: #718096;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .error-message {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .footer-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #a0aec0;
+            font-size: 13px;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #25d366;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #1fb854;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .icon {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="formContainer">
+            <div class="header">
+                <span class="icon">👟</span>
+                <h1>¡Organizá tu espacio!</h1>
+                <p class="subtitle">Dejanos tus datos y te asesoramos sobre el mejor producto para vos</p>
+            </div>
+            
+            <div id="errorMessage" class="error-message"></div>
+            
+            <form id="leadForm">
+                <div class="form-group">
+                    <label>Nombre <span class="required">*</span></label>
+                    <input type="text" id="nombre" placeholder="¿Cómo te llamás?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Teléfono / WhatsApp <span class="required">*</span></label>
+                    <input type="tel" id="telefono" placeholder="Ej: 1123456789" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>¿Qué te interesa? <span class="required">*</span></label>
+                    <select id="producto" required>
+                        <option value="">Seleccioná una opción</option>
+                        <option value="Organizadores de zapatos">Organizadores de zapatos</option>
+                        <option value="Bolsas al vacío">Bolsas al vacío</option>
+                        <option value="Percheros">Percheros</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    Enviar consulta
+                </button>
+                
+                <p class="footer-text">Te contactamos a la brevedad 📱</p>
+            </form>
+        </div>
+        
+        <div id="successMessage" class="success-message">
+            <div class="success-icon">✅</div>
+            <h2>¡Recibimos tu consulta!</h2>
+            <p>Gracias por tu interés. Te vamos a contactar por WhatsApp en las próximas horas para asesorarte.</p>
+            <p style="margin-top: 20px; color: #667eea; font-weight: 600;">¡Nos vemos pronto! 👋</p>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // CONFIGURACIÓN - Reemplazá con tus credenciales de Supabase
+        const SUPABASE_URL = localStorage.getItem('supabaseUrl') || 'https://movtnnszawvotmbrzepi.supabase.co';
+        const SUPABASE_KEY = localStorage.getItem('supabaseKey') || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1vdnRubnN6YXd2b3RtYnJ6ZXBpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjExMzU1MDIsImV4cCI6MjA3NjcxMTUwMn0.2gxOu5XPVjcLmlSHv-CQCqTfYPzkE7PzLYWSgRa28Jk';
+        
+        let supabase = null;
+        
+        // Inicializar Supabase
+        try {
+            supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        } catch (error) {
+            console.error('Error al inicializar Supabase:', error);
+        }
+        
+        // Manejar envío del formulario
+        document.getElementById('leadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Deshabilitar botón
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Enviando...';
+            errorMessage.classList.remove('show');
+            
+            // Obtener datos del formulario
+            const leadData = {
+                nombre: document.getElementById('nombre').value.trim(),
+                telefono: document.getElementById('telefono').value.trim(),
+                producto: document.getElementById('producto').value,
+                empresa: null,
+                email: null,
+                estado: 'prospecto',
+                notas: 'Lead capturado desde formulario web',
+                fecha: new Date().toISOString()
+            };
+            
+            try {
+                // Validación básica
+                if (!leadData.nombre || !leadData.telefono || !leadData.producto) {
+                    throw new Error('Por favor completá todos los campos obligatorios');
+                }
+                
+                // Guardar en Supabase
+                const { data, error } = await supabase
+                    .from('clientes')
+                    .insert([leadData]);
+                
+                if (error) throw error;
+                
+                // Mostrar mensaje de éxito
+                document.getElementById('formContainer').style.display = 'none';
+                document.getElementById('successMessage').classList.add('show');
+                
+                // Limpiar formulario
+                document.getElementById('leadForm').reset();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                errorMessage.textContent = error.message || 'Hubo un error al enviar tu consulta. Por favor intentá de nuevo.';
+                errorMessage.classList.add('show');
+                
+                // Rehabilitar botón
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Enviar consulta';
+            }
+        });
+        
+        // Validación de teléfono en tiempo real
+        document.getElementById('telefono').addEventListener('input', function(e) {
+            // Permitir solo números, espacios, guiones y paréntesis
+            this.value = this.value.replace(/[^0-9\s\-\(\)\+]/g, '');
+        });
+    </script>
+</body>
+</html>
